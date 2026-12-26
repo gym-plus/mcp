@@ -14,6 +14,18 @@ Once connected, your assistant works with your own training data. You keep chatt
 
 It answers from your actual history and writes new entries straight to your account.
 
+## Rebuild a five-day plan from your workout log
+
+You can turn completed workouts into a new plan without retyping each exercise. If your history lives in another tracker, [preview and confirm the import in Gym Plus](https://gym.plus/online-workout-tracker?utm_source=github&utm_medium=referral&utm_campaign=mcp_history#switching) first. Connect your assistant with permission to create plans.
+
+Replace the example dates with dates from your log.
+
+> Find my completed workouts from November 2, 3, 4, 5 and 6, 2026. Show them in that order as days A through E. Ask me about missing or ambiguous dates. Wait for me to confirm the order, then save a new plan from those sessions and send me the link.
+
+Each day uses the exercise order in your log and counts the sets you completed. For example, three working sets of 12, 10 and 8 reps give you a target of 3 × 10. The original log keeps all three results.
+
+For MCP clients, call `gym_get_my_recent_workouts` with `{"onDate":"2026-11-02","status":"COMPLETED"}` for each date. The search covers all time zones, so check `startedAt` against the user's local date. After confirmation, call `gym_add_workout_plan_to_my_account` with a `days` array in the chosen order. Each entry needs a name and the selected session ID, for example `{"name":"Day A","fromSession":"sess_ab12cd"}`. Show the returned `reviewUrl`.
+
 ## How to connect
 
 The server is remote. There is nothing to install, and there are no API keys to create or paste.
